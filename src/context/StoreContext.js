@@ -18,7 +18,7 @@ const initialState = {
 
 function storeReducer(state, action) {
   switch (action.type) {
-    case 'SET_SEARCH':
+    case 'SET_SEARCH_QUERY':
       return {
         ...state,
         filters: { ...state.filters, searchQuery: action.payload },
@@ -43,7 +43,11 @@ function storeReducer(state, action) {
       };
 
     case 'TOGGLE_CART':
-      return { ...state, isCartOpen: !state.isCartOpen };
+      return {
+        ...state,
+        isCartOpen:
+          action.payload === undefined ? !state.isCartOpen : action.payload,
+      };
 
     case 'ADD_TO_CART': {
       const product = action.payload;
@@ -69,30 +73,23 @@ function storeReducer(state, action) {
         cart: state.cart.filter((item) => item.id !== action.payload),
       };
 
-    case 'INCREASE_QTY':
+    case 'UPDATE_QUANTITY': {
+      const { id, quantity } = action.payload;
+
+      if (quantity <= 0) {
+        return { ...state, cart: state.cart.filter((item) => item.id !== id) };
+      }
+
       return {
         ...state,
         cart: state.cart.map((item) =>
-          item.id === action.payload
-            ? { ...item, quantity: item.quantity + 1 }
-            : item
+          item.id === id ? { ...item, quantity } : item
         ),
       };
+    }
 
-    case 'DECREASE_QTY':
-      return {
-        ...state,
-        cart: state.cart
-          .map((item) =>
-            item.id === action.payload
-              ? { ...item, quantity: item.quantity - 1 }
-              : item
-          )
-          .filter((item) => item.quantity > 0),
-      };
-
-    case 'CHECKOUT':
-      return { ...state, cart: [], isCartOpen: false };
+    case 'CLEAR_CART':
+      return { ...state, cart: [] };
 
     default:
       return state;

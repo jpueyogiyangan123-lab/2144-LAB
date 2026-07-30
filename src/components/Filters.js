@@ -16,7 +16,7 @@ function Filters() {
         placeholder="Search products..."
         value={filters.searchQuery}
         onChange={(e) =>
-          dispatch({ type: 'SET_SEARCH', payload: e.target.value })
+          dispatch({ type: 'SET_SEARCH_QUERY', payload: e.target.value })
         }
       />
 

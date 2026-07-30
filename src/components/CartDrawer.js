@@ -10,7 +10,8 @@ function CartDrawer() {
 
   function handleCheckout() {
     alert(`Order placed! Total: $${subtotal.toFixed(2)}`);
-    dispatch({ type: 'CHECKOUT' });
+    dispatch({ type: 'CLEAR_CART' });
+    dispatch({ type: 'TOGGLE_CART', payload: false });
   }
 
   return (
