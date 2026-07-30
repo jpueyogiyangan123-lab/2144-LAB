@@ -1,0 +1,40 @@
+import { useStore } from '../context/StoreContext';
+
+function CartLineItem({ item }) {
+  const { dispatch } = useStore();
+
+  return (
+    <div className="cart-line-item">
+      <img className="cart-line-item-image" src={item.image} alt={item.name} />
+
+      <div className="cart-line-item-details">
+        <p className="cart-line-item-name">{item.name}</p>
+        <p className="cart-line-item-price">${item.price.toFixed(2)}</p>
+
+        <div className="cart-line-item-qty">
+          <button onClick={() => dispatch({ type: 'DECREASE_QTY', payload: item.id })}>
+            -
+          </button>
+          <span>{item.quantity}</span>
+          <button onClick={() => dispatch({ type: 'INCREASE_QTY', payload: item.id })}>
+            +
+          </button>
+        </div>
+      </div>
+
+      <div className="cart-line-item-side">
+        <p className="cart-line-item-subtotal">
+          ${(item.price * item.quantity).toFixed(2)}
+        </p>
+        <button
+          className="cart-line-item-remove"
+          onClick={() => dispatch({ type: 'REMOVE_FROM_CART', payload: item.id })}
+        >
+          Remove
+        </button>
+      </div>
+    </div>
+  );
+}
+
+export default CartLineItem;
