@@ -6,6 +6,7 @@
 
 .product-grid-empty {
   text-align: center;
-  color: #666;
+  color: var(--color-black);
+  opacity: 0.6;
   margin-top: 40px;
 }

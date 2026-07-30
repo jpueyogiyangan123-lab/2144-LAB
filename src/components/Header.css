@@ -3,8 +3,8 @@
   align-items: center;
   justify-content: space-between;
   padding: 14px 20px;
-  background: #2b6cb0;
-  color: white;
+  background: var(--color-primary);
+  color: var(--color-white);
 }
 
 .header-title {
@@ -13,16 +13,16 @@
 }
 
 .header-cart-button {
-  background: white;
-  color: #2b6cb0;
-  font-weight: 600;
+  background: var(--color-black);
+  color: var(--color-white);
+  font-weight: 700;
   border: none;
 }
 
 .header-cart-badge {
   margin-left: 6px;
-  background: #d9480f;
-  color: white;
+  background: var(--color-white);
+  color: var(--color-black);
   border-radius: 999px;
   padding: 1px 7px;
   font-size: 0.75rem;
