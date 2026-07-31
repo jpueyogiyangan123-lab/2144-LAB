@@ -4,7 +4,7 @@ A small single-page React app for browsing tech accessories, filtering/sorting p
 
 ## Features
 
-- Product grid loaded from mock data (`src/data/products.js`)
+- Product grid loaded from mock data (`src/data/products.ts`)
 - Filter products by category, max price, and search text
 - Sort products by price (low to high / high to low) or title
 - Slide-out cart drawer: add items, remove items, adjust quantity with +/-
@@ -14,8 +14,8 @@ A small single-page React app for browsing tech accessories, filtering/sorting p
 
 ## Tech Stack
 
-- React
-- Global state managed with React's `useReducer` + `createContext` (see `src/context/StoreContext.js`) — no external state library
+- React + TypeScript
+- Global state managed with React's `useReducer` + `createContext` (see `src/context/StoreContext.tsx`) — no external state library
 
 ## How to Run
 
@@ -35,8 +35,9 @@ To create a production build instead, run `npm run build`.
 
 ```
 src/
-  data/products.js        mock product catalog
-  context/StoreContext.js global state (Context + useReducer)
+  types.ts                 shared Product / CartItem / State / Action types
+  data/products.ts         mock product catalog
+  context/StoreContext.tsx global state (Context + useReducer)
   components/              Header, Filters, ProductGrid, ProductCard, CartDrawer, CartLineItem
-  App.js                    top-level layout
+  App.tsx                   top-level layout
 ```
