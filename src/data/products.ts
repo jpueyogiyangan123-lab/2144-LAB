@@ -1,11 +1,24 @@
-// Mock product catalog for GearHub. In a real app this would come from an API.
-const products = [
+import mechanicalKeyboard from '../assets/products/mechanical-keyboard.webp';
+import compactWirelessKeyboard from '../assets/products/compact-wireless-keyboard.webp';
+import ergonomicMouse from '../assets/products/ergonomic-mouse.webp';
+import rgbMouse from '../assets/products/rgb-mouse.webp';
+import noiseCancellingHeadphones from '../assets/products/noise-cancelling-headphones.webp';
+import wiredEarbuds from '../assets/products/wired-earbuds.webp';
+import monitor4k from '../assets/products/4k-monitor.webp';
+import portableMonitor from '../assets/products/portable-monitor.webp';
+import webcam1080p from '../assets/products/1080-webcam.jpg';
+import webcam4k from '../assets/products/4k-webcam.webp';
+import usbHub from '../assets/products/usb-hub.webp';
+import laptopStand from '../assets/products/laptop-stand.webp';
+import { Product } from '../types';
+
+const products: Product[] = [
   {
     id: 'p1',
     name: 'Mechanical Keyboard',
     category: 'Keyboards',
     price: 89.99,
-    image: 'https://picsum.photos/seed/mech-keyboard/300/300',
+    image: mechanicalKeyboard,
     inStock: true,
   },
   {
@@ -13,7 +26,7 @@ const products = [
     name: 'Compact Wireless Keyboard',
     category: 'Keyboards',
     price: 49.5,
-    image: 'https://picsum.photos/seed/wireless-keyboard/300/300',
+    image: compactWirelessKeyboard,
     inStock: true,
   },
   {
@@ -21,7 +34,7 @@ const products = [
     name: 'Ergonomic Wireless Mouse',
     category: 'Mice',
     price: 34.99,
-    image: 'https://picsum.photos/seed/ergo-mouse/300/300',
+    image: ergonomicMouse,
     inStock: true,
   },
   {
@@ -29,7 +42,7 @@ const products = [
     name: 'RGB Gaming Mouse',
     category: 'Mice',
     price: 44.0,
-    image: 'https://picsum.photos/seed/gaming-mouse/300/300',
+    image: rgbMouse,
     inStock: false,
   },
   {
@@ -37,7 +50,7 @@ const products = [
     name: 'Noise Cancelling Headphones',
     category: 'Headphones',
     price: 129.99,
-    image: 'https://picsum.photos/seed/anc-headphones/300/300',
+    image: noiseCancellingHeadphones,
     inStock: true,
   },
   {
@@ -45,7 +58,7 @@ const products = [
     name: 'Wired Earbuds',
     category: 'Headphones',
     price: 14.99,
-    image: 'https://picsum.photos/seed/wired-earbuds/300/300',
+    image: wiredEarbuds,
     inStock: true,
   },
   {
@@ -53,7 +66,7 @@ const products = [
     name: '27" 4K Monitor',
     category: 'Monitors',
     price: 299.0,
-    image: 'https://picsum.photos/seed/4k-monitor/300/300',
+    image: monitor4k,
     inStock: true,
   },
   {
@@ -61,7 +74,7 @@ const products = [
     name: 'Portable USB-C Monitor',
     category: 'Monitors',
     price: 159.5,
-    image: 'https://picsum.photos/seed/portable-monitor/300/300',
+    image: portableMonitor,
     inStock: false,
   },
   {
@@ -69,7 +82,7 @@ const products = [
     name: '1080p Webcam',
     category: 'Webcams',
     price: 39.99,
-    image: 'https://picsum.photos/seed/1080-webcam/300/300',
+    image: webcam1080p,
     inStock: true,
   },
   {
@@ -77,7 +90,7 @@ const products = [
     name: '4K Streaming Webcam',
     category: 'Webcams',
     price: 79.99,
-    image: 'https://picsum.photos/seed/4k-webcam/300/300',
+    image: webcam4k,
     inStock: true,
   },
   {
@@ -85,7 +98,7 @@ const products = [
     name: 'USB-C Hub',
     category: 'Accessories',
     price: 24.99,
-    image: 'https://picsum.photos/seed/usbc-hub/300/300',
+    image: usbHub,
     inStock: true,
   },
   {
@@ -93,7 +106,7 @@ const products = [
     name: 'Laptop Stand',
     category: 'Accessories',
     price: 19.99,
-    image: 'https://picsum.photos/seed/laptop-stand/300/300',
+    image: laptopStand,
     inStock: true,
   },
 ];

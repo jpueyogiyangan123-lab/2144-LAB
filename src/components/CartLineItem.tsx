@@ -1,6 +1,11 @@
 import { useStore } from '../context/StoreContext';
+import { CartItem } from '../types';
 
-function CartLineItem({ item }) {
+interface CartLineItemProps {
+  item: CartItem;
+}
+
+function CartLineItem({ item }: CartLineItemProps) {
   const { dispatch } = useStore();
 
   return (

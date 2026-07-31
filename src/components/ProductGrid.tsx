@@ -1,8 +1,9 @@
 import { useStore } from '../context/StoreContext';
 import ProductCard from './ProductCard';
+import { Product, State } from '../types';
 import './ProductGrid.css';
 
-function getVisibleProducts(state) {
+function getVisibleProducts(state: State): Product[] {
   const { products, filters } = state;
   const { searchQuery, category, maxPrice, sortBy } = filters;
 

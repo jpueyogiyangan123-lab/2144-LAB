@@ -1,4 +1,5 @@
 import { useStore } from '../context/StoreContext';
+import { SortBy } from '../types';
 import './Filters.css';
 
 function Filters() {
@@ -49,7 +50,9 @@ function Filters() {
 
       <select
         value={filters.sortBy}
-        onChange={(e) => dispatch({ type: 'SET_SORT', payload: e.target.value })}
+        onChange={(e) =>
+          dispatch({ type: 'SET_SORT', payload: e.target.value as SortBy })
+        }
       >
         <option value="default">Sort: Default</option>
         <option value="price-asc">Price: Low to High</option>

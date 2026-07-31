@@ -1,7 +1,12 @@
 import { useStore } from '../context/StoreContext';
+import { Product } from '../types';
 import './ProductCard.css';
 
-function ProductCard({ product }) {
+interface ProductCardProps {
+  product: Product;
+}
+
+function ProductCard({ product }: ProductCardProps) {
   const { dispatch } = useStore();
 
   return (

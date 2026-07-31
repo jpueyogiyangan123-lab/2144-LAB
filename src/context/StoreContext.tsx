@@ -1,9 +1,15 @@
-import { createContext, useContext, useReducer } from 'react';
+import { createContext, useContext, useReducer, ReactNode } from 'react';
 import products from '../data/products';
+import { Action, State } from '../types';
 
-const StoreContext = createContext(null);
+interface StoreContextValue {
+  state: State;
+  dispatch: React.Dispatch<Action>;
+}
 
-const initialState = {
+const StoreContext = createContext<StoreContextValue | null>(null);
+
+const initialState: State = {
   products,
   cart: [],
   filters: {
@@ -16,7 +22,7 @@ const initialState = {
   isCartOpen: false,
 };
 
-function storeReducer(state, action) {
+function storeReducer(state: State, action: Action): State {
   switch (action.type) {
     case 'SET_SEARCH_QUERY':
       return {
@@ -96,7 +102,11 @@ function storeReducer(state, action) {
   }
 }
 
-export function StoreProvider({ children }) {
+interface StoreProviderProps {
+  children: ReactNode;
+}
+
+export function StoreProvider({ children }: StoreProviderProps) {
   const [state, dispatch] = useReducer(storeReducer, initialState);
 
   return (
